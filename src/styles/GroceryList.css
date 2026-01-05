@@ -1,0 +1,97 @@
+.grocery-list {
+    flex: 1;
+    overflow-y: auto;
+    padding-bottom: 80px;
+    /* Space for fixed input at bottom */
+}
+
+.empty-state {
+    text-align: center;
+    color: var(--color-secondary);
+    margin-top: var(--spacing-lg);
+    font-style: italic;
+}
+
+.items-list {
+    list-style: none;
+}
+
+.item-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-md) 0;
+    border-bottom: 1px solid #eee;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.item-content {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    cursor: pointer;
+    gap: var(--spacing-md);
+}
+
+.checkbox {
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--color-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+
+.item-row.checked .checkbox {
+    background: var(--color-success);
+    border-color: var(--color-success);
+}
+
+.item-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.item-name {
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.item-row.checked .item-name {
+    text-decoration: line-through;
+    color: var(--color-secondary);
+}
+
+.item-quantity {
+    font-size: 0.8rem;
+    color: var(--color-secondary);
+}
+
+.delete-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: #ddd;
+    padding: 0 var(--spacing-sm);
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    color: var(--color-danger);
+}
